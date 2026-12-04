@@ -1,0 +1,93 @@
+:root {
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  background: #080808;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+
+.mn-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 85% -10%, rgba(240, 120, 50, 0.09), transparent 38%),
+    #080808;
+}
+
+.mn-app :focus-visible { outline: 2px solid var(--mr-focus-ring); outline-offset: 3px; }
+
+.mn-skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 50;
+  padding: 8px 14px;
+  background: #1e1e1e;
+  color: #fff;
+  border: 1px solid #f07832;
+  border-radius: 4px;
+}
+.mn-skip:focus { left: 16px; }
+
+.mn-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 68px;
+  padding: 0 clamp(20px, 4vw, 56px);
+  background: rgba(8, 8, 8, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--mn-line);
+}
+
+.mn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.mn-brand-mark { color: var(--mn-accent); display: flex; }
+.mn-brand-name { font-weight: 700; letter-spacing: -0.02em; font-size: 16px; }
+.mn-brand-name span { color: var(--mn-muted); font-weight: 500; }
+
+.mn-nav { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.mn-nav::-webkit-scrollbar { display: none; }
+
+.mn-nav-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: var(--mn-muted);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 120ms ease-out, background 120ms ease-out;
+}
+.mn-nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+.mn-nav-link.is-active { color: #fff; background: var(--mn-accent-soft); box-shadow: inset 0 -2px 0 var(--mn-accent); }
+.mn-nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mn-accent); }
+
+.mn-main { flex: 1; outline: none; }
+.mn-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: space-between;
+  padding: 28px clamp(20px, 4vw, 56px);
+  border-top: 1px solid var(--mn-line);
+  color: var(--mn-muted);
+  font-size: 12px;
+}
+.mn-footer span { display: inline-flex; align-items: center; gap: 8px; }
+.mn-footer svg { color: var(--mn-accent); }

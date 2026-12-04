@@ -1,0 +1,18 @@
+@media (max-width: 900px) {
+  .mn-hero { grid-template-columns: 1fr; }
+  .mn-hero-art { max-width: 420px; }
+  .mn-section--split { grid-template-columns: 1fr; }
+  .mn-motion-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .mn-header { flex-wrap: wrap; gap: 10px; padding: 12px 20px; }
+  .mn-nav { width: 100%; }
+  .mn-page { padding-top: 40px; }
+  .mn-hero h1 { font-size: 40px; }
+  .mn-token { grid-template-columns: 40px 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

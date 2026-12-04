@@ -1,0 +1,48 @@
+/*
+ * Couche d'identité MONORITY au-dessus de @monority/ui.
+ * Posée sur :root pour être héritée aussi par les portals (tooltips, dialogs).
+ * Aucun composant n'est modifié : seules les variables de thème sont redéfinies.
+ */
+:root {
+  --mr-bg-canvas: #080808;
+  --mr-bg-surface: #101010;
+  --mr-bg-raised: #1e1e1e;
+  --mr-bg-sunken: #050505;
+  --mr-bg-field: #0c0c0c;
+  --mr-bg-overlay: #1e1e1e;
+
+  --mr-text-primary: #ffffff;
+  --mr-text-secondary: #b8b8b8;
+  --mr-text-tertiary: #a0a0a0;
+  --mr-text-disabled: #777777;
+
+  --mr-border-subtle: #292929;
+  --mr-border-default: #292929;
+  --mr-border-control: #3d3d3d;
+
+  --mr-accent-solid: #f07832;
+  --mr-accent-text: #f07832;
+  --mr-accent-subtle: rgba(240, 120, 50, 0.12);
+  --mr-accent-border: rgba(240, 120, 50, 0.36);
+  --mr-control-accent: #f07832;
+  --mr-control-accent-hover: #ff9147;
+  --mr-control-accent-active: #c65a20;
+  --mr-control-on-accent: #080808;
+  --mr-focus-ring: #f8c4a3;
+
+  --mr-success-solid: #4cc38a;
+  --mr-warning-solid: #e5b93c;
+  --mr-danger-solid: #ed6a6a;
+  --mr-info-solid: #6ca8ff;
+
+  --mr-font-family-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mr-font-family-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mr-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Aliases éditoriaux du manuel. */
+  --mn-accent: #f07832;
+  --mn-accent-soft: rgba(240, 120, 50, 0.12);
+  --mn-line: rgba(255, 255, 255, 0.14);
+  --mn-line-strong: rgba(255, 255, 255, 0.32);
+  --mn-muted: #a0a0a0;
+}
