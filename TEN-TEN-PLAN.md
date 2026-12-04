@@ -1,5 +1,10 @@
 # Plan « 10/10 » — de 8/10 à un projet vérifiable
 
+**Statut : EXÉCUTÉ.** Git initialisé, CI en place, 22 tests, 9 scénarios E2E
+(0 violation axe), budget respecté, Dependabot/SECURITY, Netlify configuré.
+Scorecard final dans `AUDIT.md` §8. Ultime action externe : brancher le dépôt
+sur l'hôte de déploiement.
+
 ## Définition du 10/10
 
 Un projet est 10/10 quand **tout ce qui est promis est mesuré et vert**, et

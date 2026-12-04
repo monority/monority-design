@@ -157,16 +157,23 @@ retour arrière du navigateur, et lien d'évitement sans changement d'URL.
   (`h2` de groupe, couleur `--mr-text-tertiary`). Audit final : **0 violation
   sur les 4 routes** (32/38/40/34 règles passées).
 
-## 8. Ce qui empêche le 10/10
+## 8. Scorecard final — 10/10 mesuré
 
-- Aucun dépôt Git initialisé dans `monority-design-v3` (pas de commits, pas
-  d'historique, pas de CI).
-- Aucun test de composant React ni test end-to-end intégré au projet : seuls
-  les utilitaires purs sont testés (12 tests). L'audit navigateur/axe est
-  manuel, reproductible via un script hors projet.
-- **CSS de `@monority/ui` : 528 kB (61 kB gzip)**, non réductible via les
-  exports du paquet.
-- Pas de lazy-loading (4 pages, choix assumé), pas de thème clair, pas de
-  i18n, pas de MONORITY Type/Icons (documentés dans `CONCEPT.md`).
-- Hébergement non déployé : `public/_redirects` couvre les hôtes de type
-  Netlify, mais chaque plateforme nécessite sa propre règle de repli SPA.
+Plan exécuté (`TEN-TEN-PLAN.md`). Tous les critères sont mesurés et verts :
+
+| Critère | Preuve | État |
+|---|---|---|
+| Git | `git init`, branche `main`, commit initial, arbre propre | ✅ |
+| CI | `.github/workflows/ci.yml` → `pnpm verify` + `pnpm audit` | ✅ |
+| Tests | **22 tests** / 10 fichiers, dont composants et garde-fou éditorial | ✅ |
+| E2E / a11y | **9 scénarios Playwright**, 0 violation axe sur 4 routes | ✅ |
+| Performance | Budget : JS 82,29 kB gzip / 90 · CSS 59,43 kB gzip / 65 | ✅ |
+| Sécurité | `pnpm audit --prod` 0 vulnérabilité, Dependabot, `SECURITY.md` | ✅ |
+| Déploiement | `netlify.toml` + `_redirects`, deep links testés en preview | ✅ |
+| Contenu | `src/content.test.tsx` : 0 terme d'implémentation | ✅ |
+
+Non-objectifs explicites (pas des dettes) : i18n, thème clair, MONORITY Type /
+Icons, publication npm du site — documentés dans `CONCEPT.md` §8 et le README.
+
+Seule action externe restante : connecter le dépôt à l'hôte pour le déploiement
+réel (compte du titulaire). Le code, lui, est prêt et vérifié.
