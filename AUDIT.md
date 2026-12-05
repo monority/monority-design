@@ -129,7 +129,8 @@ pnpm audit       ✓  0 vulnérabilité
   ou bouton non principal gardent le comportement natif (nouvel onglet).
 - `lib/navigate.ts` supprimé (dead code). `parseRoute()` remplacé par
   `isRoute()`, pure et testée.
-- `public/_redirects` ajouté pour le repli SPA sur les hébergements statiques.
+- Repli SPA d'abord assuré par `public/_redirects`, puis remplacé par la
+  règle `rewrites` de `vercel.json` lors du choix de Vercel.
 - Tous les liens internes (header, hero, index) passent par `RouteLink`.
 - Le lien d'évitement `#main` reste une ancre classique, sans effet sur le routeur.
 
@@ -169,7 +170,7 @@ Plan exécuté (`TEN-TEN-PLAN.md`). Tous les critères sont mesurés et verts :
 | E2E / a11y | **9 scénarios Playwright**, 0 violation axe sur 4 routes | ✅ |
 | Performance | Budget : JS 82,29 kB gzip / 90 · CSS 59,43 kB gzip / 65 | ✅ |
 | Sécurité | `pnpm audit --prod` 0 vulnérabilité, Dependabot, `SECURITY.md` | ✅ |
-| Déploiement | `netlify.toml` + `_redirects`, deep links testés en preview | ✅ |
+| Déploiement | `vercel.json` (Vite, `dist`, rewrite SPA), deep links testés en preview | ✅ |
 | Contenu | `src/content.test.tsx` : 0 terme d'implémentation | ✅ |
 
 Non-objectifs explicites (pas des dettes) : i18n, thème clair, MONORITY Type /

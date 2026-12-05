@@ -1,7 +1,7 @@
 # Plan « 10/10 » — de 8/10 à un projet vérifiable
 
 **Statut : EXÉCUTÉ.** Git initialisé, CI en place, 22 tests, 9 scénarios E2E
-(0 violation axe), budget respecté, Dependabot/SECURITY, Netlify configuré.
+(0 violation axe), budget respecté, Dependabot/SECURITY, Vercel configuré.
 Scorecard final dans `AUDIT.md` §8. Ultime action externe : brancher le dépôt
 sur l'hôte de déploiement.
 
@@ -28,7 +28,7 @@ performance, sécurité, déploiement statique, garde-fou éditorial.
 | E2E / a11y | audit axe manuel hors projet | Playwright + axe intégrés, 0 violation |
 | Performance | 271,70 kB JS / 528 kB CSS | budget scripté : JS gzip ≤ 90 kB, CSS gzip ≤ 65 kB |
 | Sécurité | audit ponctuel | `pnpm audit` en CI + Dependabot |
-| Déploiement | `_redirects` seul | config d'hôte + deep links vérifiés |
+| Déploiement | `_redirects` seul (Netlify) | `vercel.json` + deep links vérifiés |
 | Contenu | contrôle grep ponctuel | test automatique « zéro mot technique » |
 
 ---
@@ -95,10 +95,11 @@ performance, sécurité, déploiement statique, garde-fou éditorial.
 
 ## Phase 4 — Déploiement (≈ 30 min + compte hôte)
 
-- `netlify.toml` : `command = "pnpm build"`, `publish = "dist"`, Node 22.
-- Conserver `public/_redirects` (`/* /index.html 200`).
+- `vercel.json` : framework `vite`, `installCommand` pnpm gelé, `buildCommand`
+  `pnpm build`, `outputDirectory: dist`, rewrite SPA `/(.*)` → `/index.html`.
+- Retrait des restes Netlify (`netlify.toml`, `public/_redirects`).
 - E2E : deep links `/tokens` et `/identity` servis en `pnpm preview` (déjà prévu).
-- README : section « Déployer » avec la procédure et l'URL prévue.
+- README : section « Déployer sur Vercel ».
 - **Acceptation** : build de production servi en preview, deep links 200 ;
   le déploiement réel reste une action du titulaire du compte (documentée).
 

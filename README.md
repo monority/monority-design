@@ -37,13 +37,15 @@ pnpm verify        # tout ce qui précède
 - Non-objectifs explicites : i18n, thème clair, MONORITY Type/Icons, publication
   npm du site (`CONCEPT.md` §8).
 
-## Déployer
+## Déployer sur Vercel
 
-`netlify.toml` définit `pnpm build` et `publish = "dist"`. Le fichier
-`public/_redirects` (`/* /index.html 200`) assure les deep links sur Netlify /
-Cloudflare Pages. Sur un autre hébergeur, ajouter l'équivalent : toute URL
-inconnue doit servir `index.html`. Le déploiement réel nécessite un compte et
-une action du titulaire du projet.
+`vercel.json` définit le framework Vite, `pnpm install --frozen-lockfile`,
+`pnpm build` et `outputDirectory: dist`. La règle `rewrites` (`/(.*)` →
+`/index.html`) assure les deep links : `/tokens` et `/identity` servent bien
+l'application. Vercel sert les fichiers de `dist/assets` avant la rewrite.
+
+Procédure : importer le dépôt dans Vercel, conserver les valeurs détectées,
+déployer. Le déploiement réel nécessite le compte du titulaire du projet.
 
 ## Références
 
