@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent } from 'react'
+import { ContactLink } from './components/ContactLink'
 import { Mark } from './components/Mark'
 import { RouteLink } from './components/RouteLink'
 import { PAGES } from './config/routes'
@@ -63,7 +64,7 @@ function SiteFooter() {
   return (
     <footer className="mn-footer">
       <span><Mark size={16} /> MONORITY Design — « Clarté progressive »</span>
-      <span>Manuel visuel · Contenus CC BY 4.0</span>
+      <span>Manuel visuel · Contenus CC BY 4.0 · <ContactLink /></span>
     </footer>
   )
 }

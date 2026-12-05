@@ -19,4 +19,12 @@ describe('App', () => {
     expect(window.location.pathname).toBe('/tokens')
     expect(document.activeElement).toBe(document.getElementById('main'))
   })
+
+  it('affiche le lien de contact dans le pied de page', () => {
+    window.history.replaceState({}, '', '/')
+    render(<App />)
+    const footer = screen.getByRole('contentinfo')
+    const link = within(footer).getByRole('link', { name: 'contact@monority.dev' })
+    expect(link).toHaveAttribute('href', 'mailto:contact@monority.dev')
+  })
 })
