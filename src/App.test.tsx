@@ -27,4 +27,14 @@ describe('App', () => {
     const link = within(footer).getByRole('link', { name: 'contact@monority.dev' })
     expect(link).toHaveAttribute('href', 'mailto:contact@monority.dev')
   })
+
+  it('affiche les liens écosystème Monority dans le pied de page', () => {
+    window.history.replaceState({}, '', '/')
+    render(<App />)
+    const footer = screen.getByRole('contentinfo')
+    const nav = within(footer).getByRole('navigation', { name: 'Écosystème Monority' })
+    expect(within(nav).getByRole('link', { name: 'monority.dev' })).toHaveAttribute('href', 'https://monority.dev')
+    expect(within(nav).getByRole('link', { name: 'ui.monority.dev' })).toHaveAttribute('href', 'https://ui.monority.dev')
+    expect(within(nav).getByRole('link', { name: 'font.monority.dev' })).toHaveAttribute('href', 'https://font.monority.dev')
+  })
 })
