@@ -20,7 +20,7 @@
     "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm check:budget && pnpm test:e2e"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/space-grotesk": "^5.2.0",
     "@monority/ui": "^1.1.2",
     "react": "^19.0.0",
